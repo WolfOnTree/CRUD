@@ -10,8 +10,8 @@ class UserRepo:
     def __init__(self, db: AsyncSession = Depends(get_db)):
         self.db = db
 
-    async def create(self, data: dict) -> User:
-        user = User(**data)
+    async def create(self, name: str, email:str, password:str) -> User:
+        user = User(name=name, email=email, password=password)
         self.db.add(user)
         await self.db.commit()
         await self.db.refresh(user)
@@ -21,20 +21,17 @@ class UserRepo:
         user = await self.db.execute(select(User).where(User.id == user_id))
         return user.scalar_one_or_none()
 
-    async def get_by_email_and_password(self, email: str, password: str) -> User | None:
-        user = await self.db.execute(select(User).where(User.email == email, User.password == password))
-        return user.scalar_one_or_none()
-
     async def get_by_email(self, email: str) -> User | None:
         user = await self.db.execute(select(User).where(User.email == email))
         return user.scalar_one_or_none()
 
-    async def update(self, data: dict, user_id: int) -> User | None:
+    async def update(self, name: str, email:str, password:str, user_id: int) -> User | None:
         user = await self.get_by_id(user_id)
         if user is None:
             return None
-        for key, value in data.items():
-            setattr(user, key, value)
+        user.name = name
+        user.email = email
+        user.password = password
         await self.db.commit()
         await self.db.refresh(user)
         return user

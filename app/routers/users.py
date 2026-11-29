@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status, Depends
 
-from app.schemas.user_schema import UserResponce, UserCreate, UserUpdate
+from app.schemas.user_schema import UserResponce, UserCreate, UserUpdate, UserLogin
 from app.service.userservice import UserService
 from app.core.auth import get_current_user
 from app.models.user import User
@@ -20,17 +20,16 @@ async def register(
 ):
     return await service.register_user(data.model_dump())
 
-@router.get(
-    "/",
+@router.post(
+    "/login",
     response_model=str,
     status_code=status.HTTP_200_OK,
 )
 async def login(
-        email: str,
-        password: str,
+        data: UserLogin,
         service: UserService = Depends(UserService),
 ):
-    return await service.login(email, password)
+    return await service.login(data.model_dump())
 
 @router.put(
     "/me",

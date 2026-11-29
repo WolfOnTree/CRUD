@@ -26,6 +26,7 @@ pip install -r requirements.txt
 POSTGRES_USER=user
 POSTGRES_PASSWORD=password
 POSTGRES_DB=task_db
+SECRET_KEY=Bso8QI7vTWwjvqU7uX5yECMJ90D1yy5sfsqVFY-qmBCdYUxCAWD2N50bHmCV23E9AKYDNZ7aqagsmaAi2TCang
 ```
 
 ### 3. Запуск базы данных
@@ -53,6 +54,11 @@ uvicorn app.main:app --reload
 `http://127.0.0.1:8000/docs`
 
 ---
+## ER-диаграмма
+![ER-диаграмма](img.png)
+
+## Мини демо
+![Мини демо](demo.gif)
 
 ## Endpoints
 
